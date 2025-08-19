@@ -1,0 +1,13 @@
+{
+    "mcpServers": {
+        "jimeng-image": {
+            "command": "python",
+            "args": [
+                "/path/to/jimeng-image-mcp/jimeng_image_server.py"
+            ],
+            "env": {
+                "ZHIPU_API_KEY": "your_api_key_here"
+            }
+        }
+    }
+}
