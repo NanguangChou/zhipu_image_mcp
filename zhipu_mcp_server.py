@@ -169,62 +169,7 @@ async def generate_image(
     except Exception as e:
         raise RuntimeError(f"请求处理失败: {str(e)}")
 
-@mcp.tool()
-async def generate_image_with_url_download(
-    prompt: str,
-    model: Literal["cogview-4-250304", "cogview-4", "cogview-3-flash"] = "cogview-4-250304",
-    quality: Literal["hd", "standard"] = "standard",
-    size: str = "1024x1024",
-    user_id: Optional[str] = None,
-    api_key: Optional[str] = None,
-    download_image: bool = False
-) -> dict:
-    """
-    生成图像并可选择下载图像数据
-    
-    Args:
-        prompt: 图像描述文本
-        model: 图像生成模型
-        quality: 图像质量
-        size: 图像尺寸
-        user_id: 用户ID
-        api_key: API密钥
-        download_image: 是否下载图像数据到本地 (返回base64编码)
-    
-    Returns:
-        dict: 包含图像URL和可选的图像数据
-    """
-    
-    # 首先生成图像
-    result = await generate_image(prompt, model, quality, size, user_id, api_key)
-    
-    response_dict = {
-        "created": result.created,
-        "data": result.data,
-        "content_filter": result.content_filter
-    }
-    
-    # 如果需要下载图像
-    if download_image and result.data:
-        try:
-            image_url = result.data[0].get("url")
-            if image_url:
-                async with httpx.AsyncClient(timeout=30.0) as client:
-                    img_response = await client.get(image_url)
-                    if img_response.status_code == 200:
-                        import base64
-                        image_base64 = base64.b64encode(img_response.content).decode('utf-8')
-                        response_dict["image_data"] = {
-                            "base64": image_base64,
-                            "content_type": img_response.headers.get("content-type", "image/jpeg"),
-                            "size_bytes": len(img_response.content)
-                        }
-                    else:
-                        response_dict["download_error"] = f"图像下载失败: {img_response.status_code}"
-        except Exception as e:
-            response_dict["download_error"] = f"图像下载出错: {str(e)}"
-    
-    return response_dict
+
 
 @mcp.tool()
 async def get_supported_models() -> dict[str, str]:
@@ -346,7 +291,6 @@ API密钥: {api_key_set}
 
 支持的功能:
 - 图像生成 (generate_image)
-- 带下载的图像生成 (generate_image_with_url_download)
 - 获取支持的模型 (get_supported_models)
 - 获取支持的尺寸 (get_supported_sizes)
 - 测试API连接 (test_api_connection)
