@@ -52,7 +52,7 @@ export ZHIPU_API_KEY="your_api_key_here"
 ### 启动MCP服务器
 
 ```bash
-python jimeng_image_server.py
+python zhipu_mcp_server.py
 ```
 
 服务器将通过stdio协议监听MCP客户端连接。
@@ -208,7 +208,7 @@ python jimeng_image_server.py
 
 如果你想修改或扩展这个服务器：
 
-1. 修改 `jimeng_image_server.py` 文件
+1. 修改 `zhipu_mcp_server.py` 文件
 2. 添加新的工具函数使用 `@mcp.tool()` 装饰器
 3. 添加新的资源使用 `@mcp.resource()` 装饰器
 4. 运行测试确保功能正常
